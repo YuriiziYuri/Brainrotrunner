@@ -1,68 +1,68 @@
 # Brainrot Runner
 
-Мобільний 3D-раннер для Android: персонаж автоматично біжить уперед трьома смугами,
-гравець свайпами уникає перешкод, збирає монети й проходить біоми.
+A mobile 3D endless runner for Android: the character runs forward automatically across
+three lanes while the player swipes to dodge obstacles, collect coins and travel through biomes.
 
-Гра зібрана й грабельна: є моделі героїв з анімаціями, три біоми з власними дорогами
-та перешкодами, меню з вибором героя й локації, музика, місії та магазин.
+The game is built and playable: hero models with animations, three biomes with their own
+roads and obstacles, menus for picking a hero and a location, music, missions and a shop.
 
 **Unity 6000.3.27f1 (6.3 LTS)** · URP 17.3 · Input System 1.20.1 · C# · Android (portrait, IL2CPP, ARM64, minSdk 24)
 
-## Керування
+## Controls
 
-| Жест | Дія |
+| Gesture | Action |
 |---|---|
-| Свайп вліво / вправо | Зміна смуги |
-| Свайп угору | Стрибок |
-| Свайп униз | Підкат, у повітрі — швидке приземлення |
-| Дотик по екрану | Пауза, перезапуск, навігація в меню |
+| Swipe left / right | Change lane |
+| Swipe up | Jump |
+| Swipe down | Slide; in mid-air, fast fall |
+| Tap | Pause, restart, menu navigation |
 
-У редакторі: стрілки або A / W / S / D, пробіл — стрибок, цифри 1 / 2 / 3 — перемикання біому.
+In the editor: arrow keys or A / W / S / D, Space to jump, number keys 1 / 2 / 3 to switch biome.
 
-## Що є в грі
+## What's in the game
 
-**Геймплей**
-- Автоматичний біг із поступовим прискоренням, три смуги з чергою команд
-- Стрибок і підкат із власною гравітацією та зміною колайдера
-- Три типи перешкод: обійти, перестрибнути, підкотитися
-- Нескінченна траса з чанків: після старту жодного `Instantiate`
-- Безпечний маршрут гарантується генератором — вільна смуга переходить лише на сусідню
-- Монети ланцюжком ведуть від старої вільної смуги до нової, підказуючи траєкторію
-- Зіткнення з причиною програшу текстом, перезапуск без перезавантаження сцени
-- Воскресіння після програшу та пауза
+**Gameplay**
+- Automatic run with gradual acceleration, three lanes with a queued input buffer
+- Jump and slide driven by custom gravity, with the collider resized while sliding
+- Three obstacle types: go around, jump over, slide under
+- Endless chunk-based track: no `Instantiate` after the start
+- A passable route is guaranteed by the generator — the free lane only moves to a neighbouring one
+- Coins form a trail from the old free lane to the new one, hinting at the trajectory
+- Collisions report the cause of the loss as text; restart without reloading the scene
+- Revive after a loss, and pause
 
-**Контент**
-- 10 героїв із моделями та анімаціями, вибір зберігається між запусками
-- 3 біоми: City, Tundra, Savanna — власні дороги, перешкоди, оточення й колір неба
-- Портал переходу між біомами
-- Музика меню й забігу, звуки кліків, рівня та програшу
+**Content**
+- 10 heroes with models and animations; the choice is saved between launches
+- 3 biomes: City, Tundra, Savanna — each with its own roads, obstacles, props and sky colour
+- A portal for the transition between biomes
+- Menu and run music, plus click, level-up and game-over sounds
 
-**Інтерфейс**
-- Заставка, головний хаб, вибір біому, гардероб героїв, місії, магазин
-- HUD: очки, монети, прогрес, пауза, прив'язка до `Screen.safeArea`
-- Меню будується з редактора: **Brainrot → Збудувати гарне мобільне UI-меню**
+**Interface**
+- Splash screen, main hub, biome select, hero wardrobe, missions, shop
+- HUD: score, coins, progress, pause, anchored to `Screen.safeArea`
+- Menus are generated from the editor: **Brainrot → Збудувати гарне мобільне UI-меню**
 
-## Що лишилось
+## What's left
 
-- Плейтест з іншим гравцем без пояснення керування
-- Решта біомів до десяти за повною концепцією
-- Баланс складності: пороги очок, темп прискорення, щільність перешкод
+- A playtest with another player, without explaining the controls first
+- The remaining biomes, up to ten as in the full concept
+- Difficulty balance: score thresholds, acceleration pace, obstacle density
 
-## Запуск
+## Running the project
 
-1. Відкрити проєкт в Unity Hub.
-2. Відкрити `Assets/brainrotrunner/Scenes/Prototype.unity` і натиснути Play.
+1. Open the project in Unity Hub.
+2. Open `Assets/brainrotrunner/Scenes/Prototype.unity` and press Play.
 
-Збірка APK: **Brainrot → Build Android APK (Release)**.
-Налаштування платформи застосовує **Brainrot → Setup → 1. Apply Android Settings**.
+APK build: **Brainrot → Build Android APK (Release)**.
+Platform settings are applied by **Brainrot → Setup → 1. Apply Android Settings**.
 
-## Структура
+## Structure
 
 ```
 Assets/brainrotrunner/
-  Config/      GameTuning, TrackPalette — числові параметри, матеріали, біоми
-  Materials/   матеріали траси й перешкод
-  Models/      моделі героїв, перешкод і оточення
+  Config/      GameTuning, TrackPalette — numeric parameters, materials, biomes
+  Materials/   track and obstacle materials
+  Models/      hero, obstacle and prop models
   Scenes/      Prototype.unity
   Scripts/
     Core/         GameManager, GameTuning, GameState, Bootstrap
@@ -78,15 +78,16 @@ Assets/brainrotrunner/
   Editor/      BrainrotSetup, BrainrotUIBuilder
 ```
 
-Траса, HUD і меню будуються кодом, тому сцена лишається легкою, а `.unity`
-не доводиться мерджити вручну.
+The track, HUD and menus are generated in code, which keeps the scene light and means
+`.unity` files never have to be merged by hand.
 
-## Продуктивність
+## Performance
 
-Заміри на Samsung Galaxy A80 зроблені на ранній grey-box збірці, до додавання моделей
-і біомів: 59.8 FPS за даними `SurfaceFlinger`, найгірший кадр 17.10 мс, 15 перезапусків
-підряд без падіння. Поточну збірку з артом на пристрої ще не заміряно.
+The measurements on a Samsung Galaxy A80 were taken on an early grey-box build, before
+models and biomes were added: 59.8 FPS according to `SurfaceFlinger`, worst frame 17.10 ms,
+15 restarts in a row without a crash. The current build with art has not been measured on
+a device yet.
 
-## Документація
+## Documentation
 
-- [Docs/CoreLoop.md](Docs/CoreLoop.md) — псевдокод ігрового циклу
+- [Docs/CoreLoop.md](Docs/CoreLoop.md) — pseudocode of the game loop
